@@ -10,7 +10,8 @@ The prototype walks through the intended customer and internal-sales flow:
 2. **Geometry and fabrication input** — use a parametric rectangle, cover plate, simple L-bend, simple U-bend, a bounded real DXF import, or a clearly labeled simulated-DXF example.
 3. **Nesting and price breakdown** — calculate bounding-box nesting metrics plus simple closed-contour area where reliable, standard-sheet fit, parts per sheet, sheet count, utilization, waste ratio, weight, thermal-movement screening, solid-polycarbonate span screening, process cost, packaging/CBM estimate, logistics reference and total.
 4. **Quotation preview** — render a PDF-ready document structure and a structured inquiry record. Browser print can save the preview as a PDF.
-5. **Admin configuration demo** — edit placeholder material, process and commercial rates to demonstrate that pricing is configuration-driven rather than hard-coded in formulas.
+5. **Catalog evidence status** — display source-linked public catalog evidence, distinguish PMMA cast/extruded route facts, and force PETG into manual review until internal datasheet evidence exists.
+6. **Admin configuration demo** — edit placeholder material, process and commercial rates to demonstrate that pricing is configuration-driven rather than hard-coded in formulas.
 
 ## Strict prototype boundaries
 
@@ -33,6 +34,7 @@ The prototype distinguishes:
 
 - `index.html` — interactive single-page prototype.
 - `cpq_demo_config.js` — editable demonstration configuration for materials, sheet sizes, process rates and commercial assumptions.
+- `cpq_catalog_evidence.js` — generated browser-safe evidence summary from `data/materials/sinoplastix-product-catalog.json`; regenerate with `python3 tools/generate_cpq_catalog_evidence.py`.
 - `dxf_parser.js` — bounded ASCII DXF parser for common 2D entities.
 - `cpq_logic.js` — dependency-free calculation logic shared by the UI and tests.
 - `sample-cover-plate.dxf` — minimal rectangle-with-four-holes fixture that can be uploaded in the prototype.

@@ -31,6 +31,16 @@
     return config.materials.find((material) => material.id === id) || null;
   }
 
+  function catalogEvidenceForMaterial(config, material) {
+    if (!config.catalogEvidence || !material) return null;
+    return config.catalogEvidence.materials ? config.catalogEvidence.materials[material.id] || null : null;
+  }
+
+  function pmmaRouteEvidence(config, material) {
+    if (!config.catalogEvidence || !material || material.polymer !== "PMMA") return null;
+    return config.catalogEvidence.pmmaRoutes ? config.catalogEvidence.pmmaRoutes[material.id] || null : null;
+  }
+
   function applicationGuidance(config, application) {
     return config.applicationGuidance[application] || null;
   }
@@ -319,6 +329,16 @@
       }
     }
 
+    const evidence = catalogEvidenceForMaterial(config, material);
+    if (evidence && evidence.requiresManualReview) {
+      add("DFM-015", "manual_review", `${material.name} has no verified public or internal catalog specification in the platform data.`, "Obtain the supplier datasheet and internal approval before relying on automated thickness, fabrication or price logic.");
+    }
+
+    const pmmaRoute = pmmaRouteEvidence(config, material);
+    if (pmmaRoute) {
+      add("DFM-016", "info", `Catalog route evidence for ${material.name}: machining is ${pmmaRoute.machining}; laser cutting gives a ${pmmaRoute.laserCuttingEdge}; published thickness-tolerance comparison is ±${pmmaRoute.thicknessTolerance.value}%.`, `Preferred route evidence: ${pmmaRoute.preferredWhen.join(", ")}. Confirm the exact offered grade and variant before production.`);
+    }
+
     if (material.polymer === "PMMA" && input.cuttingMethod === "laser") {
       add("DFM-006", "warning", "Laser-cut acrylic edges can retain stress in load-bearing or exposed applications.", "Confirm edge quality, stress relief and end-use requirements.");
     }
@@ -497,6 +517,8 @@
       packaging,
       price,
       manualReasons,
+      catalogEvidence: catalogEvidenceForMaterial(config, material),
+      pmmaRouteEvidence: pmmaRouteEvidence(config, material),
       quoteNumber: `SPX-DEMO-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-001`
     };
   }
@@ -519,6 +541,8 @@
     nesting,
     solidPolycarbonateSpanM,
     dfmFindings,
+    catalogEvidenceForMaterial,
+    pmmaRouteEvidence,
     processCosts,
     packagingAndLogistics,
     calculateQuote,

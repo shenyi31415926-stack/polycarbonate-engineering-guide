@@ -1,10 +1,10 @@
 (function (root, factory) {
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = factory(require("./cpq_logic.js"), require("./cpq_demo_config.js"), require("./dxf_parser.js"));
+    module.exports = factory(require("./cpq_logic.js"), require("./cpq_demo_config.js"), require("./dxf_parser.js"), require("./cpq_catalog_evidence.js"));
   } else {
-    root.runCpqPrototypeTests = factory(root.CpqLogic, root.CpqDemoConfig, root.CpqDxfParser);
+    root.runCpqPrototypeTests = factory(root.CpqLogic, root.CpqDemoConfig, root.CpqDxfParser, root.CpqCatalogEvidence);
   }
-})(typeof self !== "undefined" ? self : globalThis, function (logic, config, dxfParser) {
+})(typeof self !== "undefined" ? self : globalThis, function (logic, config, dxfParser, catalogEvidence) {
   function assert(condition, message) {
     if (!condition) throw new Error(message);
   }
@@ -46,6 +46,7 @@
   }
 
   return function runCpqPrototypeTests() {
+    config.catalogEvidence = catalogEvidence;
     const quote = logic.calculateQuote(baseInput(), config);
     assertEqual(quote.metrics.holesPerPart, 4, "template hole count");
     assertEqual(quote.metrics.partAreaM2, 0.4, "part area");
@@ -98,6 +99,17 @@
 
     const multiwallLoad = logic.calculateQuote(baseInput({ designLoadKnM2: "1.5" }), config);
     assert(multiwallLoad.dfmFindings.some((finding) => finding.id === "DFM-014" && finding.severity === "manual_review"), "multiwall load requires manual evidence");
+
+    const petgQuote = logic.calculateQuote(baseInput({ materialId: "petg", thicknessMm: "3" }), config);
+    assert(petgQuote.dfmFindings.some((finding) => finding.id === "DFM-015" && finding.severity === "manual_review"), "PETG evidence gap should require manual review");
+    assertEqual(petgQuote.price.status, "reference-range", "PETG evidence gap must not receive exact automated pricing");
+    assertEqual(petgQuote.catalogEvidence.verificationStatus, "pending-internal-datasheet", "PETG quote should carry catalog evidence status");
+
+    const castAcrylic = logic.calculateQuote(baseInput({ materialId: "pmma-cast", thicknessMm: "4", cuttingMethod: "cnc" }), config);
+    assert(castAcrylic.dfmFindings.some((finding) => finding.id === "DFM-016" && finding.message.includes("excellent")), "cast acrylic route evidence should be visible");
+
+    const extrudedAcrylic = logic.calculateQuote(baseInput({ materialId: "pmma-extruded", thicknessMm: "3", cuttingMethod: "laser" }), config);
+    assert(extrudedAcrylic.dfmFindings.some((finding) => finding.id === "DFM-016" && finding.message.includes("clear polished edge")), "extruded acrylic laser-edge evidence should be visible");
 
     const unsupportedThickness = logic.calculateQuote(baseInput({ thicknessMm: "7" }), config);
     assert(unsupportedThickness.manualReasons.some((reason) => reason.includes("not a configured thickness")), "unconfigured thickness should require review");
