@@ -319,7 +319,7 @@
       }
       const selectedMaterial = config.materials.find((material) => material.id === $("materialId").value) || rec.material;
       const evidence = logic.catalogEvidenceForMaterial(config, selectedMaterial);
-      const evidenceHtml = evidence ? `<p class="muted"><strong>Catalog evidence:</strong> ${esc(evidence.summary)} ${evidence.sourceUrl ? `<a href="${esc(evidence.sourceUrl)}" target="_blank" rel="noopener">public source</a>` : "No public source; internal datasheet required."}</p>` : "";
+      const evidenceHtml = evidence ? `<p class="muted"><strong>Catalog evidence for selected ${esc(selectedMaterial.name)}:</strong> ${esc(evidence.summary)} ${evidence.sourceUrl ? `<a href="${esc(evidence.sourceUrl)}" target="_blank" rel="noopener">public source</a>` : "No public source; internal datasheet required."}</p>` : "";
       $("recommendation-box").innerHTML = `
         <h3>${esc(rec.title)}</h3>
         <p><strong>${esc(rec.material.name)}</strong> · suggested start ${rec.suggestedThicknessMm} mm</p>
