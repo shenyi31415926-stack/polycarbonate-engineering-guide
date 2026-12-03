@@ -556,7 +556,8 @@
     $("load-demo").addEventListener("click", loadDemo);
     function downloadText(filename, text, mimeType) {
       const link = document.createElement("a");
-      link.href = URL.createObjectURL(new Blob([text], { type: mimeType }));
+      const content = mimeType === "text/csv" ? `\uFEFF${text}` : text;
+      link.href = URL.createObjectURL(new Blob([content], { type: mimeType }));
       link.download = filename;
       link.click();
       URL.revokeObjectURL(link.href);
