@@ -253,7 +253,7 @@
         <section class="page" id="page-4">
           <h1 class="page-title">PDF quotation structure preview</h1>
           <p class="page-subtitle">Browser print can save this preview as PDF. Production implementation would generate and store versioned PDF documents.</p>
-          <div class="actions" style="margin-bottom:14px"><button type="button" class="secondary" data-go="3">Back</button><button type="button" class="primary" onclick="window.print()">Print / save as PDF</button><button type="button" class="secondary" id="save-inquiry">Save demo inquiry record</button></div>
+          <div class="actions" style="margin-bottom:14px"><button type="button" class="secondary" data-go="3">Back</button><button type="button" class="primary" onclick="window.print()">Print / save as PDF</button><button type="button" class="secondary" id="save-inquiry">Save demo inquiry record</button><button type="button" class="secondary" id="download-json">Download JSON</button><button type="button" class="secondary" id="download-csv">Download CSV</button></div>
           <div class="quote-paper" id="quote-paper"></div>
           <h2 style="margin-top:22px">Structured inquiry record</h2>
           <pre id="inquiry-json"></pre>
@@ -474,7 +474,7 @@
         <div class="quote-section"><h3>Catalog evidence status</h3><p>${q.catalogEvidence ? `${esc(q.catalogEvidence.summary)} Evidence level: ${esc(q.catalogEvidence.evidenceLevel)}; verification: ${esc(q.catalogEvidence.verificationStatus)}. Source: ${q.catalogEvidence.sourceUrl ? esc(q.catalogEvidence.sourceUrl) : "no public source; internal datasheet required"}.` : "Catalog evidence unavailable in this demo configuration."}</p></div>
         <div class="quote-section"><h3>DFM and review notes</h3><ul>${(q.dfmFindings.length ? q.dfmFindings.map(f => `${f.id}: ${f.message}`) : ["No prototype DFM warnings triggered."]).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
       `;
-      $("inquiry-json").textContent = JSON.stringify({ quoteNumber: q.quoteNumber, customer: input.customerName, destination: input.destination, application: input.application, materialId: input.materialId, specification: { thicknessMm: input.thicknessMm, widthMm, lengthMm, quantity: input.quantity, cuttingMethod: input.cuttingMethod, designLoadKnM2: input.designLoadKnM2, spanMm: input.spanMm, holesPerPart, bendCountPerPart, coatingType: input.coatingType }, metrics: q.metrics, nesting: q.nesting, price: q.price, catalogEvidence: q.catalogEvidence ? { catalogEntryId: q.catalogEvidence.catalogEntryId, evidenceLevel: q.catalogEvidence.evidenceLevel, verificationStatus: q.catalogEvidence.verificationStatus, sourceUrl: q.catalogEvidence.sourceUrl, requiresManualReview: q.catalogEvidence.requiresManualReview || false } : null, manualReviewRequired: q.manualReasons.length > 0 }, null, 2);
+      $("inquiry-json").textContent = JSON.stringify(logic.buildInquiryRecord(q), null, 2);
     }
 
     function go(step) {
@@ -554,12 +554,28 @@
     $("dxfFile").addEventListener("change", (event) => handleDxfFile(event.target.files[0]));
     $("toggle-admin").addEventListener("click", () => { $("admin-panel").hidden = !$("admin-panel").hidden; });
     $("load-demo").addEventListener("click", loadDemo);
+    function downloadText(filename, text, mimeType) {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([text], { type: mimeType }));
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
     $("save-inquiry").addEventListener("click", () => {
       calculate();
       const records = JSON.parse(localStorage.getItem("spx-demo-inquiries") || "[]");
       records.push(JSON.parse($("inquiry-json").textContent));
       localStorage.setItem("spx-demo-inquiries", JSON.stringify(records));
       alert(`Demo inquiry saved locally. Total records in this browser: ${records.length}`);
+    });
+    $("download-json").addEventListener("click", () => {
+      const q = calculate();
+      downloadText(`${q.quoteNumber}.json`, JSON.stringify(logic.buildInquiryRecord(q), null, 2), "application/json");
+    });
+    $("download-csv").addEventListener("click", () => {
+      const q = calculate();
+      downloadText(`${q.quoteNumber}.csv`, logic.buildInquiryCsv(q), "text/csv");
     });
 
     populateMaterials();

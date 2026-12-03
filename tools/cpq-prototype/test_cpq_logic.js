@@ -313,6 +313,15 @@
     assertEqual(extremeArc.ok, true, "extremely negative arc angle should normalize without hanging");
     assert(extremeArc.cuttingPerimeterM > 0, "normalized arc should contribute a positive perimeter");
 
+    const inquiryRecord = logic.buildInquiryRecord(petgQuote);
+    assertEqual(inquiryRecord.catalogEvidence.verificationStatus, "pending-internal-datasheet", "inquiry JSON should preserve PETG evidence status");
+    assert(inquiryRecord.manualReasons.length > 0, "inquiry JSON should retain manual review reasons");
+
+    const csvQuote = logic.calculateQuote(baseInput({ customerName: "Demo \"Quoted\", Co" }), config);
+    const inquiryCsv = logic.buildInquiryCsv(csvQuote);
+    assert(inquiryCsv.startsWith("quoteNumber,generatedAt,customer"), "inquiry CSV should start with stable business identifiers");
+    assert(inquiryCsv.includes("\"Demo \"\"Quoted\"\", Co\""), "inquiry CSV should escape commas and quotes");
+
     return "CPQ prototype logic tests passed";
   };
 });
