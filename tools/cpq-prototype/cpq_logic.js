@@ -526,6 +526,7 @@
   function buildInquiryRecord(q) {
     const input = q.input;
     const metrics = q.metrics || {};
+    const parsedDxf = input.template === "uploaded-dxf" && input.dxfAnalysis && input.dxfAnalysis.ok ? input.dxfAnalysis : null;
     return {
       quoteNumber: q.quoteNumber,
       generatedAt: new Date().toISOString(),
@@ -536,13 +537,13 @@
       materialName: q.material ? q.material.name : null,
       specification: {
         thicknessMm: input.thicknessMm,
-        widthMm: metrics.widthMm ?? input.widthMm ?? null,
-        lengthMm: metrics.lengthMm ?? input.lengthMm ?? null,
+        widthMm: metrics.widthMm ?? parsedDxf?.widthMm ?? input.widthMm ?? null,
+        lengthMm: metrics.lengthMm ?? parsedDxf?.lengthMm ?? input.lengthMm ?? null,
         quantity: input.quantity,
         cuttingMethod: input.cuttingMethod,
         designLoadKnM2: input.designLoadKnM2,
         spanMm: input.spanMm,
-        holesPerPart: metrics.holesPerPart ?? null,
+        holesPerPart: metrics.holesPerPart ?? parsedDxf?.holesPerPart ?? null,
         bendCountPerPart: metrics.bendCountPerPart ?? null,
         coatingType: input.coatingType
       },

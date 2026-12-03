@@ -325,6 +325,12 @@
     const formulaCsv = logic.buildInquiryCsv(logic.calculateQuote(baseInput({ customerName: "=cmd|'/c calc'!A1" }), config));
     assert(formulaCsv.includes("'=cmd|'/c calc'!A1"), "spreadsheet formula-like customer input should be neutralized");
 
+    const invalidBendDxfQuote = logic.calculateQuote(baseInput({ template: "uploaded-dxf", widthMm: "", lengthMm: "", bendCount: "0.5", dxfAnalysis: parsedDxf }), config);
+    const invalidBendDxfRecord = logic.buildInquiryRecord(invalidBendDxfQuote);
+    assertEqual(invalidBendDxfQuote.metrics, null, "fractional DXF bend count must not produce metrics");
+    assertEqual(invalidBendDxfRecord.specification.holesPerPart, 4, "inquiry record should preserve parsed DXF hole count when metrics are unavailable");
+    assertEqual(invalidBendDxfRecord.specification.widthMm, 500, "inquiry record should preserve parsed DXF width when metrics are unavailable");
+
     return "CPQ prototype logic tests passed";
   };
 });
