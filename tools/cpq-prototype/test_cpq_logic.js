@@ -322,6 +322,9 @@
     assert(inquiryCsv.startsWith("quoteNumber,generatedAt,customer"), "inquiry CSV should start with stable business identifiers");
     assert(inquiryCsv.includes("\"Demo \"\"Quoted\"\", Co\""), "inquiry CSV should escape commas and quotes");
 
+    const formulaCsv = logic.buildInquiryCsv(logic.calculateQuote(baseInput({ customerName: "=cmd|'/c calc'!A1" }), config));
+    assert(formulaCsv.includes("'=cmd|'/c calc'!A1"), "spreadsheet formula-like customer input should be neutralized");
+
     return "CPQ prototype logic tests passed";
   };
 });

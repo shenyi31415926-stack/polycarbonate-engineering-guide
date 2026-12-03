@@ -563,7 +563,8 @@
 
   function csvEscape(value) {
     if (value === null || value === undefined) return "";
-    const text = String(value);
+    let text = String(value);
+    if (typeof value === "string" && /^\s*[=+\-@]/.test(text)) text = `'${text}`;
     return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
   }
 
