@@ -273,10 +273,12 @@
   </div>
 
   <script src="cpq_demo_config.js"></script>
+  <script src="cpq_catalog_evidence.js"></script>
   <script src="dxf_parser.js"></script>
   <script src="cpq_logic.js"></script>
   <script>
     const config = window.CpqDemoConfig;
+    config.catalogEvidence = window.CpqCatalogEvidence;
     const logic = window.CpqLogic;
     let currentQuote = null;
     let lastTemplate = null;
@@ -315,11 +317,15 @@
           $("thicknessMm").value = rec.suggestedThicknessMm;
         }
       }
+      const selectedMaterial = config.materials.find((material) => material.id === $("materialId").value) || rec.material;
+      const evidence = logic.catalogEvidenceForMaterial(config, selectedMaterial);
+      const evidenceHtml = evidence ? `<p class="muted"><strong>Catalog evidence for selected ${esc(selectedMaterial.name)}:</strong> ${esc(evidence.summary)} ${evidence.sourceUrl ? `<a href="${esc(evidence.sourceUrl)}" target="_blank" rel="noopener">public source</a>` : "No public source; internal datasheet required."}</p>` : "";
       $("recommendation-box").innerHTML = `
         <h3>${esc(rec.title)}</h3>
         <p><strong>${esc(rec.material.name)}</strong> · suggested start ${rec.suggestedThicknessMm} mm</p>
         <p>${esc(rec.summary)}</p>
         <ul>${rec.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+        ${evidenceHtml}
       `;
     }
 
@@ -465,9 +471,10 @@
         <div class="quote-section"><h3>Item specification</h3><table><tr><th>Material</th><td>${esc(q.material ? q.material.name : "pending")}</td></tr><tr><th>Thickness / size / qty</th><td>${input.thicknessMm || "pending"} mm · ${widthMm || "?"}×${lengthMm || "?"} mm · ${input.quantity || "pending"} pcs</td></tr><tr><th>Geometry / process</th><td>${esc(input.template)} · holes ${holesPerPart ?? "?"} · bends ${bendCountPerPart ?? "?"} · ${esc(input.cuttingMethod)} cutting</td></tr></table></div>
         <div class="quote-section"><h3>Quotation breakdown</h3>${p ? `<table><tr><td>Material</td><td>${money(p.materialCost)}</td></tr><tr><td>Fabrication processes</td><td>${money(p.processCost)}</td></tr><tr><td>Packaging</td><td>${money(p.packagingCost)}</td></tr><tr><td>Logistics reference</td><td>${money(p.logisticsReferenceCost)}</td></tr><tr class="total-row"><td>Total</td><td>${money(p.total)}</td></tr></table><p><strong>Status:</strong> ${esc(p.status)}${p.status !== "automated-list-price" ? ` · Reference range ${money(p.referenceLow)} – ${money(p.referenceHigh)}` : ""}</p>` : "<p>Price pending complete inputs.</p>"}</div>
         <div class="quote-section"><h3>Engineering selection note</h3><p>${esc(q.recommendation.summary)} Thermal movement screening: ${q.thermalMovementMm ?? "pending"} mm over stated conditions. Span/load screening: ${q.spanScreening ? `${q.spanScreening.governingSpanM} m maximum (${q.spanScreening.governingFactor}-governed)` : q.input.designLoadKnM2 ? "requires manufacturer-specific evidence or engineering review" : "not requested"}${q.input.spanMm ? `; stated support span ${q.input.spanMm / 1000} m` : ""}. This document is a prototype quotation structure, not certified engineering design or final manufacturer confirmation.</p></div>
+        <div class="quote-section"><h3>Catalog evidence status</h3><p>${q.catalogEvidence ? `${esc(q.catalogEvidence.summary)} Evidence level: ${esc(q.catalogEvidence.evidenceLevel)}; verification: ${esc(q.catalogEvidence.verificationStatus)}. Source: ${q.catalogEvidence.sourceUrl ? esc(q.catalogEvidence.sourceUrl) : "no public source; internal datasheet required"}.` : "Catalog evidence unavailable in this demo configuration."}</p></div>
         <div class="quote-section"><h3>DFM and review notes</h3><ul>${(q.dfmFindings.length ? q.dfmFindings.map(f => `${f.id}: ${f.message}`) : ["No prototype DFM warnings triggered."]).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
       `;
-      $("inquiry-json").textContent = JSON.stringify({ quoteNumber: q.quoteNumber, customer: input.customerName, destination: input.destination, application: input.application, materialId: input.materialId, specification: { thicknessMm: input.thicknessMm, widthMm, lengthMm, quantity: input.quantity, cuttingMethod: input.cuttingMethod, designLoadKnM2: input.designLoadKnM2, spanMm: input.spanMm, holesPerPart, bendCountPerPart, coatingType: input.coatingType }, metrics: q.metrics, nesting: q.nesting, price: q.price, manualReviewRequired: q.manualReasons.length > 0 }, null, 2);
+      $("inquiry-json").textContent = JSON.stringify({ quoteNumber: q.quoteNumber, customer: input.customerName, destination: input.destination, application: input.application, materialId: input.materialId, specification: { thicknessMm: input.thicknessMm, widthMm, lengthMm, quantity: input.quantity, cuttingMethod: input.cuttingMethod, designLoadKnM2: input.designLoadKnM2, spanMm: input.spanMm, holesPerPart, bendCountPerPart, coatingType: input.coatingType }, metrics: q.metrics, nesting: q.nesting, price: q.price, catalogEvidence: q.catalogEvidence ? { catalogEntryId: q.catalogEvidence.catalogEntryId, evidenceLevel: q.catalogEvidence.evidenceLevel, verificationStatus: q.catalogEvidence.verificationStatus, sourceUrl: q.catalogEvidence.sourceUrl, requiresManualReview: q.catalogEvidence.requiresManualReview || false } : null, manualReviewRequired: q.manualReasons.length > 0 }, null, 2);
     }
 
     function go(step) {
