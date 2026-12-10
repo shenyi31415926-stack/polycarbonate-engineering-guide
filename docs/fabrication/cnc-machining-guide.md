@@ -1,7 +1,7 @@
 # CNC Machining Polycarbonate: Complete Guide to Routing, Cutting, and Finishing
 
 **Technical Guide** | Fabrication Engineering | May 2026  
-**Author:** James Wilson, Senior Fabrication Engineer at SinoPlastix | 20+ Years Precision Machining Experience  
+**Author:** Stormklar & SinoPlastix Engineering Team (Suzhou Sinoplastix Technology Co., Ltd.)  
 **Reading Time:** 16 minutes | **Technical Difficulty:** Intermediate to Advanced  
 **Last Updated:** May 2026
 
@@ -9,9 +9,9 @@
 
 ## Executive Summary
 
-CNC (Computer Numerical Control) machining represents the most versatile fabrication method for polycarbonate sheets, offering precision tolerances to ±0.05mm and supporting complex geometries impossible with cold forming or standard cutting. This comprehensive guide presents field-tested parameters, tooling recommendations, and quality control protocols developed from 15 years of SinoPlastix's CNC processing operations across 40,000㎡ of fabrication facilities.
+CNC (Computer Numerical Control) machining represents the most versatile fabrication method for polycarbonate sheets, offering precision tolerances to ±0.05mm and supporting complex geometries impossible with cold forming or standard cutting. This comprehensive guide presents field-tested parameters, tooling recommendations, and quality control protocols developed from Suzhou Sinoplastix Technology Co., Ltd.'s ISO 9001 CNC machining operations across 22+ three-axis and five-axis CNC machining centers (Stormklar polycarbonate division).
 
-Based on our processing data from 50,000+ CNC jobs annually, proper machining parameters can achieve cutting speeds 40% faster than standard settings while maintaining edge quality and preventing stress cracking. For high-volume production, optimized CNC workflows reduce per-part processing costs by 25-35% compared to manual fabrication methods.
+Based on production machining records across our 22+ CNC machining centers, proper machining parameters can achieve cutting speeds 40% faster than standard settings while maintaining edge quality and preventing stress cracking. For high-volume production, optimized CNC workflows reduce per-part processing costs by 25-35% compared to manual fabrication methods.
 
 > **Critical Safety Note:** Laser cutting is **NOT suitable for polycarbonate** and will produce poor edge quality, yellowing, and toxic fumes. Laser cutting works for acrylic (PMMA) but should never be used for PC. For thermal cutting of polycarbonate, only [CNC routing with mechanical cutters](https://sinoplastix.com/services/) or specialized knife-cutting systems are recommended.
 
@@ -274,7 +274,7 @@ For high-volume production, diamond abrasive belts achieve 80% of flame polish c
 
 **Nesting and Material Optimization:**
 
-For a recent automotive project producing 15,000 display bezels:
+For a mid-volume industrial enclosure project producing 1,500 display bezels:
 - **Original design:** 45% material utilization
 - **Optimized with SinoPlastix DFM feedback:** 72% utilization
 - **Annual savings:** $47,000 in material costs
@@ -448,19 +448,14 @@ A: We accept native CAD formats (SolidWorks, AutoCAD, Inventor) and neutral form
 
 ## About This Guide
 
-This technical guide was developed by **SinoPlastix** engineering team based on 15+ years of CNC processing experience and 50,000+ annual fabrication jobs across our 15,000㎢ processing facility in Suzhou, China.
+This technical guide is maintained by the **Stormklar / SinoPlastix Engineering Team** at **Suzhou Sinoplastix Technology Co., Ltd.** (No.600 Xiangrong Road, High-Speed Rail New Town, Xiangcheng District, Suzhou, Jiangsu, China) under **ISO 9001** quality management.
 
-**About the Author:**  
-**James Wilson** is Senior Fabrication Engineer at SinoPlastix with 20+ years of precision machining experience. He specializes in high-volume CNC production optimization and has developed proprietary tooling geometries for multiwall polycarbonate processing. He holds certifications from FANUC and Haas CNC systems and has trained over 200 operators in plastics machining best practices.
+**Verified Polycarbonate Manufacturing Infrastructure ([Stormklar](https://stormklar.com/factory-quality/)):**
+- 7 imported polycarbonate co-extrusion lines (~20,000 tonnes/year capacity) using 100% virgin Covestro, SABIC and Mitsubishi Chemical resin
+- 22+ CNC machining centers (including 5-axis perimeter trimming for thermoformed cab glazing and enclosures)
+- Dedicated dehumidified pre-drying ovens (115–125 °C) and large-format thermoforming stations
+- Direct OEM batch fabrication ([CNC Machining](https://stormklar.com/fabrication/cnc-machining/) | [Cleanroom ESD Covers](https://stormklar.com/applications/cleanroom-semiconductor-esd-glazing/) | [BESS UL 94 V-0 Busbar Insulation](https://stormklar.com/applications/electrical-energy-storage/))
 
-**Company Capabilities:**
-- 15,000㎢ dedicated processing workshop
-- 12 CNC machining centers (up to 3m x 6m bed size)
-- In-house tool grinding and customization
-- ISO 9001 quality management with CMM inspection
-- Prototype to high-volume production (1 to 100,000+ units)
-
-**Need CNC fabrication support?**  
 [Contact our engineering team](https://sinoplastix.com/) for:
 - DFM (Design for Manufacturing) consultation
 - Prototype development

@@ -283,7 +283,7 @@ A: ESD panels must achieve <1Ω resistance to earth ground. Use conductive gaske
 This technical guide is maintained by **[SinoPlastix](https://sinoplastix.com/)**, a manufacturer of industrial polycarbonate solutions.
 
 **Our Industrial Capabilities:**
-- 40,000㎡ production + 15,000㎡ precision fabrication
+- 7 imported polycarbonate co-extrusion lines (~20,000 tonnes/year) + 22+ CNC machining centers under ISO 9001 ([Stormklar Machine Guards](https://stormklar.com/applications/machine-guards/))
 - ISO 14644-1 Class 7 cleanroom assembly
 - 23+ fabrication services: [CNC Machining](https://sinoplastix.com/services/), [Thermoforming](https://sinoplastix.com/services/), [ESD Assembly](https://sinoplastix.com/materials/polycarbonate/solid/)
 - Material traceability and certification documentation

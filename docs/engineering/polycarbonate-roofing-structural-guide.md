@@ -236,7 +236,7 @@ A: Polycarbonate offers 250× greater impact resistance, 1/6 the weight, and sim
 This technical guide is maintained by **[SinoPlastix](https://sinoplastix.com/)**, a polycarbonate sheet manufacturer serving 40+ countries.
 
 **Our Capabilities:**
-- 40,000㎡ production + 15,000㎡ processing facilities
+- 7 imported co-extrusion lines (~20,000 tonnes/year, ISO 9001) operated by Suzhou Sinoplastix Technology Co., Ltd. ([Stormklar Multiwall & Roofing](https://stormklar.com/polycarbonate-sheet/multiwall/))
 - 23+ precision fabrication services: [CNC Machining](https://sinoplastix.com/services/), [Thermoforming](https://sinoplastix.com/services/), [Bending](https://sinoplastix.com/services/)
 - Custom engineering support for complex projects
 

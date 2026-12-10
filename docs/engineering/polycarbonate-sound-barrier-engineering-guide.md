@@ -282,7 +282,7 @@ UV protection: Co-extruded, 50 μm minimum cap layer, weather side
 Light transmission: 88% minimum clear (ASTM D1003)
 Impact strength: ≥600 J/m notched Izod (ISO 180/A)
 Yellowing index: ΔYI ≤ 5 after 3,000 hrs xenon-arc (ISO 4892-2)
-Certification: ISO 9001 minimum; IATF 16949 preferred
+Certification: ISO 9001 quality management with batch virgin-resin & UV-layer traceability
 Warranty: 10 years against yellowing and impact strength loss
 ```
 
@@ -335,4 +335,4 @@ Standard polycarbonate is classified B1 (difficult to ignite) per DIN 4102. For 
 
 ## About Suzhou Sinoplastix Technology Co., Ltd.
 
-Suzhou Sinoplastix Technology Co., Ltd. is a polycarbonate sheet manufacturer based in Suzhou, China, with 40,000 m² of production workshop and 15,000 m² of sheet processing capacity. Located 80 km from Shanghai Port, the company serves clients in 40+ countries. For project-specific engineering support and material certification, visit the [SinoPlastix product page](https://sinoplastix.com/materials/polycarbonate/solid/) for solid polycarbonate sheets.
+Suzhou Sinoplastix Technology Co., Ltd. (No.600 Xiangrong Road, High-Speed Rail New Town, Xiangcheng District, Suzhou, Jiangsu, China) operates 7 imported polycarbonate co-extrusion lines (~20,000 tonnes/year capacity) and 22+ CNC machining centers under ISO 9001. Its dedicated polycarbonate division [Stormklar](https://stormklar.com/applications/sound-barriers/) supplies 8–20 mm UV-protected solid polycarbonate sound barrier panels alongside parent hub [SinoPlastix](https://sinoplastix.com/materials/polycarbonate/solid/).

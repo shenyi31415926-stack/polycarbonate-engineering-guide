@@ -70,6 +70,7 @@ SinoPlastix is developing a software and structured-data layer for polymer sheet
 - [B2B CPQ rules, data and pricing design](docs/digital-platform/b2b-cpq-mvp/rules-data-and-pricing-design.md)
 - [B2B CPQ clickable structure prototype](tools/cpq-prototype/index.html)
 - [CPQ prototype documentation, validation and limitations](tools/cpq-prototype/README.md)
+- [20GP & 40HQ Polycarbonate Container Loading Calculator](tools/container-loading-calculator/index.html) ([Python CLI](calculators/container_loading_calculator.py))
 - [RFQ Specification Assistant](tools/rfq-specification-assistant/index.html)
 - [RFQ assistant documentation and limitations](tools/rfq-specification-assistant/README.md)
 - [Structured polycarbonate geometric dataset](data/materials/polycarbonate-sheets.json)
@@ -104,9 +105,12 @@ This knowledge base is maintained by [SinoPlastix](https://sinoplastix.com), the
 - **Customs registration code**: 3205968CQZ
 - **Inspection and quarantine enterprise code**: 8320098184
 - **Organization code**: MAKQDLUW8
+- **Quality Management System**: ISO 9001
 - **Email**: sales@sinoplastix.com
-- **Website**: https://sinoplastix.com
+- **Parent Group Website**: [SinoPlastix (sinoplastix.com)](https://sinoplastix.com)
+- **Dedicated Polycarbonate (PC) Division**: [Stormklar (stormklar.com)](https://stormklar.com) — 7 imported co-extrusion lines (~20,000 t/yr), 22+ CNC machining centers, 3D thermoforming; [Hard-Coated PC](https://stormklar.com/polycarbonate-sheet/hard-coated/) | [Off-Highway Cab Glazing OEM](https://stormklar.com/applications/agricultural-construction-cab-glazing-oem/) | [Cleanroom ESD Enclosures](https://stormklar.com/applications/cleanroom-semiconductor-esd-glazing/) | [BESS UL 94 V-0 Busbar Insulation](https://stormklar.com/applications/electrical-energy-storage/) | [20GP/40HQ Distributors & OEM Hub](https://stormklar.com/distributors-oem/)
+- **Dedicated Cast Acrylic (PMMA) Division**: [AcrylicFabWorks (acrylicfabworks.com)](https://acrylicfabworks.com)
 
 ---
 
-*Last updated: July 2026*
+*Last updated: December 2026*

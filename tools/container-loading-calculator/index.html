@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20GP &amp; 40HQ Polycarbonate Sheet Container Loading Calculator | Stormklar / SinoPlastix</title>
+<meta name="description" content="Free 20GP and 40HQ container weight and CBM loading calculator for solid and 5.8m/11.8m multiwall polycarbonate sheets by Stormklar (Suzhou Sinoplastix Technology Co., Ltd.).">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:32px auto;padding:0 18px;color:#142D3E;line-height:1.6}
+  h1{margin-bottom:6px} .sub{color:#47545C;margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}
+  .card{border:1px solid #D5E2E4;border-radius:6px;padding:16px;background:#F7FAFB}
+  label{display:block;font-size:14px;font-weight:600;margin:8px 0 4px}
+  input,select{width:100%;padding:8px;border:1px solid #AFC3C7;border-radius:4px;font-size:15px;box-sizing:border-box}
+  .res{background:#142D3E;color:#fff;padding:20px;border-radius:6px;margin-top:20px}
+  .res strong{color:#4FD1D9} .warn{color:#FDE047;font-weight:700}
+  footer{margin-top:28px;font-size:13.5px;color:#47545C;border-top:1px solid #D5E2E4;padding-top:14px}
+  a{color:#142D3E;font-weight:600}
+</style>
+</head>
+<body>
+<h1>20GP &amp; 40HQ Polycarbonate Sheet Container Loading Calculator</h1>
+<p class="sub">Estimate net weight (kg) and cubic utilization (CBM) when mixing dense solid polycarbonate (1.20 kg/m&sup2;&middot;mm) with 5,800 mm / 11,800 mm multiwall sheets. Maintained by <strong>Stormklar</strong> &mdash; Polycarbonate Division of <strong>Suzhou Sinoplastix Technology Co., Ltd.</strong> (ISO 9001).</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>1. Container Type</h3>
+    <label for="ctype">Container</label>
+    <select id="ctype">
+      <option value="40HQ" selected>40HQ High-Cube (12.03 m / 68 CBM / 24,000 kg net)</option>
+      <option value="20GP">20GP Standard (5.89 m / 28 CBM / 19,500 kg net)</option>
+    </select>
+    <p style="font-size:13px;color:#47545C">Tip: For US/Canada inland road limits on 20GP, keep solid payload around 17,500&ndash;19,000 kg net.</p>
+  </div>
+  <div class="card">
+    <h3>2. Solid PC Sheet (Density 1.20 g/cm&sup3;)</h3>
+    <label>Thickness (mm)</label><input id="smm" type="number" step="0.5" value="4">
+    <label>Width &times; Length (mm)</label>
+    <div style="display:flex;gap:8px"><input id="sw" type="number" value="1220"><input id="sl" type="number" value="2440"></div>
+    <label>Quantity (sheets)</label><input id="sq" type="number" value="600">
+  </div>
+  <div class="card">
+    <h3>3. Multiwall PC Sheet (Twin / Triple / X)</h3>
+    <label>Thickness (mm)</label>
+    <select id="mmm">
+      <option value="4">4 mm Twin-wall (~0.80 kg/m&sup2;)</option>
+      <option value="6">6 mm Twin-wall (~1.20 kg/m&sup2;)</option>
+      <option value="8">8 mm Twin-wall (~1.50 kg/m&sup2;)</option>
+      <option value="10" selected>10 mm Twin-wall (~1.70 kg/m&sup2;)</option>
+      <option value="16">16 mm Triple-wall (~2.70 kg/m&sup2;)</option>
+      <option value="25">25 mm Multiwall (~3.50 kg/m&sup2;)</option>
+    </select>
+    <label>Width &times; Length (mm)</label>
+    <div style="display:flex;gap:8px"><input id="mw" type="number" value="2100"><input id="ml" type="number" value="11800"></div>
+    <label>Quantity (sheets)</label><input id="mq" type="number" value="140">
+  </div>
+</div>
+
+<div class="res" id="out"></div>
+
+<footer>
+  Need an exact pallet-by-pallet export load plan, ISPM-15 packaging spec, or FOB Shanghai / CIF / DDP quote?
+  Visit <a href="https://stormklar.com/distributors-oem/">Stormklar 20GP/40HQ Distributors &amp; OEM Supply Hub</a>
+  (<a href="https://stormklar.com/polycarbonate-sheet/solid/">Solid PC</a> &middot; <a href="https://stormklar.com/polycarbonate-sheet/multiwall/">Multiwall PC</a> &middot; <a href="https://stormklar.com/polycarbonate-sheet/hard-coated/">Hard-Coated PC</a>).<br>
+  Sole Legal Entity: Suzhou Sinoplastix Technology Co., Ltd. &middot; No.600 Xiangrong Road, High-Speed Rail New Town, Xiangcheng District, Suzhou, Jiangsu, China &middot; <a href="mailto:sales@sinoplastix.com">sales@sinoplastix.com</a>.
+</footer>
+
+<script>
+const C = { "20GP": {L:5.89, cbm:28, kg:19500}, "40HQ": {L:12.03, cbm:68, kg:24000} };
+const MW = {4:0.8, 6:1.2, 8:1.5, 10:1.7, 16:2.7, 25:3.5};
+function calc() {
+  const ct = document.getElementById('ctype').value, lim = C[ct];
+  const smm = +document.getElementById('smm').value||0, sw = +document.getElementById('sw').value||0, sl = +document.getElementById('sl').value||0, sq = +document.getElementById('sq').value||0;
+  const mmm = +document.getElementById('mmm').value||10, mw = +document.getElementById('mw').value||0, ml = +document.getElementById('ml').value||0, mq = +document.getElementById('mq').value||0;
+  const sArea = (sw/1000)*(sl/1000)*sq, sKg = sArea*smm*1.20, sCbm = sArea*(smm/1000)*1.18;
+  const mArea = (mw/1000)*(ml/1000)*mq, mKg = mArea*(MW[mmm]||mmm*0.16), mCbm = mArea*(mmm/1000)*1.12;
+  const tKg = sKg + mKg, tCbm = sCbm + mCbm;
+  const wPct = (tKg/lim.kg*100).toFixed(1), vPct = (tCbm/lim.cbm*100).toFixed(1);
+  let status = 'FITS SAFELY within standard weight and cubic limits.';
+  if (mq > 0 && ml/1000 > lim.L) status = `<span class="warn">LENGTH WARNING: ${ml} mm exceeds ${ct} internal length (${lim.L} m). Switch to 5,800 mm for 20GP or 11,800 mm for 40HQ.</span>`;
+  else if (tKg > lim.kg || tCbm > lim.cbm) status = '<span class="warn">OVER CAPACITY: Reduce solid sheet count (weight) or multiwall count (CBM).</span>';
+  document.getElementById('out').innerHTML =
+    `<div><strong>${ct} Mixed Load Summary</strong></div>` +
+    `<div>Solid PC: ${sArea.toFixed(1)} m&sup2; | ${sKg.toFixed(0)} kg | ${sCbm.toFixed(2)} CBM</div>` +
+    `<div>Multiwall PC: ${mArea.toFixed(1)} m&sup2; | ${mKg.toFixed(0)} kg | ${mCbm.toFixed(2)} CBM</div>` +
+    `<div style="margin-top:8px"><strong>Total Net Weight:</strong> ${tKg.toFixed(0)} kg / ${lim.kg} kg (${wPct}%) &nbsp;|&nbsp; <strong>Estimated Volume:</strong> ${tCbm.toFixed(2)} / ${lim.cbm} CBM (${vPct}%)</div>` +
+    `<div style="margin-top:6px">${status}</div>`;
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

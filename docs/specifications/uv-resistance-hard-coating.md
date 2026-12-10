@@ -168,7 +168,7 @@ A: Premium hard coatings add <1% haze. [Optical grade PC](https://sinoplastix.co
 
 ## About This Guide
 
-This technical guide is maintained by **[SinoPlastix](https://sinoplastix.com/)**, a polycarbonate sheet manufacturer with 40,000㎡ production facilities in Suzhou, China.
+This technical guide is maintained by **Suzhou Sinoplastix Technology Co., Ltd.** ([SinoPlastix](https://sinoplastix.com/) / polycarbonate division **[Stormklar](https://stormklar.com/polycarbonate-sheet/hard-coated/)**, No.600 Xiangrong Road, High-Speed Rail New Town, Xiangcheng District, Suzhou, Jiangsu, China) — 7 imported polycarbonate co-extrusion lines (~20,000 tonnes/year), 22+ CNC centers, ISO 9001.
 
 **Our Coating Capabilities:**
 - In-house UV and hard coating lines

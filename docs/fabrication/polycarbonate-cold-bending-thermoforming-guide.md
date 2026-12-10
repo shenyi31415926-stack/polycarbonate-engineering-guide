@@ -224,7 +224,7 @@ For standard polycarbonate products with factory hard coat, see [Anti-Scratch Ha
 
 | Criterion | Cold Bending | Thermoforming |
 |-----------|-------------|---------------|
-| Setup cost | $50–500 (jig only) | $2,000–50,000 (mold + oven) |
+| Setup cost | $50–500 (jig only) | $2,000–45,000 (mold + oven) |
 | Per-part cost (100 units) | $5–15 | $15–40 |
 | Minimum radius | 8 × thickness | 1 × thickness (with plug assist) |
 | 3D compound curves | No | Yes |
@@ -301,4 +301,4 @@ Thermoforming uses vacuum to pull the sheet against a mold surface. Drape formin
 
 ## About Suzhou Sinoplastix Technology Co., Ltd.
 
-Suzhou Sinoplastix Technology Co., Ltd. is a polycarbonate sheet manufacturer with 40,000 m² of production capacity in Suzhou, China. The company's [solid polycarbonate sheets](https://sinoplastix.com/materials/polycarbonate/solid/) are suitable for cold bending and thermoforming applications. For detailed manufacturing specifications and quality certifications, see [SinoPlastix's manufacturing technology](https://sinoplastix.com/services/).
+Suzhou Sinoplastix Technology Co., Ltd. (No.600 Xiangrong Road, High-Speed Rail New Town, Xiangcheng District, Suzhou, Jiangsu, China) operates 7 polycarbonate co-extrusion lines (~20,000 tonnes/year), dehumidified pre-drying ovens, large-format thermoforming stations and 22+ CNC centers under ISO 9001. Explore polycarbonate bending, thermoforming and off-highway cab glazing through our dedicated polycarbonate division [Stormklar](https://stormklar.com/fabrication/bending-thermoforming/) ([Off-Highway Cab Glazing OEM](https://stormklar.com/applications/agricultural-construction-cab-glazing-oem/)) or parent hub [SinoPlastix](https://sinoplastix.com/materials/polycarbonate/solid/).
