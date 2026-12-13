@@ -523,6 +523,84 @@
     };
   }
 
+  function buildInquiryRecord(q) {
+    const input = q.input;
+    const metrics = q.metrics || {};
+    const parsedDxf = input.template === "uploaded-dxf" && input.dxfAnalysis && input.dxfAnalysis.ok ? input.dxfAnalysis : null;
+    return {
+      quoteNumber: q.quoteNumber,
+      generatedAt: new Date().toISOString(),
+      customer: input.customerName,
+      destination: input.destination,
+      application: input.application,
+      materialId: input.materialId,
+      materialName: q.material ? q.material.name : null,
+      specification: {
+        thicknessMm: input.thicknessMm,
+        widthMm: metrics.widthMm ?? parsedDxf?.widthMm ?? input.widthMm ?? null,
+        lengthMm: metrics.lengthMm ?? parsedDxf?.lengthMm ?? input.lengthMm ?? null,
+        quantity: input.quantity,
+        cuttingMethod: input.cuttingMethod,
+        designLoadKnM2: input.designLoadKnM2,
+        spanMm: input.spanMm,
+        holesPerPart: metrics.holesPerPart ?? parsedDxf?.holesPerPart ?? null,
+        bendCountPerPart: metrics.bendCountPerPart ?? null,
+        coatingType: input.coatingType
+      },
+      metrics: q.metrics,
+      nesting: q.nesting,
+      price: q.price,
+      catalogEvidence: q.catalogEvidence ? {
+        catalogEntryId: q.catalogEvidence.catalogEntryId,
+        evidenceLevel: q.catalogEvidence.evidenceLevel,
+        verificationStatus: q.catalogEvidence.verificationStatus,
+        sourceUrl: q.catalogEvidence.sourceUrl,
+        requiresManualReview: q.catalogEvidence.requiresManualReview || false
+      } : null,
+      manualReviewRequired: q.manualReasons.length > 0,
+      manualReasons: q.manualReasons
+    };
+  }
+
+  function csvEscape(value) {
+    if (value === null || value === undefined) return "";
+    let text = String(value);
+    if (typeof value === "string" && /^\s*[=+\-@]/.test(text)) text = `'${text}`;
+    return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  }
+
+  function buildInquiryCsv(q) {
+    const record = buildInquiryRecord(q);
+    const spec = record.specification;
+    const evidence = record.catalogEvidence || {};
+    const price = record.price || {};
+    const row = {
+      quoteNumber: record.quoteNumber,
+      generatedAt: record.generatedAt,
+      customer: record.customer,
+      destination: record.destination,
+      application: record.application,
+      materialId: record.materialId,
+      materialName: record.materialName,
+      thicknessMm: spec.thicknessMm,
+      widthMm: spec.widthMm,
+      lengthMm: spec.lengthMm,
+      quantity: spec.quantity,
+      cuttingMethod: spec.cuttingMethod,
+      priceStatus: price.status,
+      total: price.total,
+      referenceLow: price.referenceLow,
+      referenceHigh: price.referenceHigh,
+      manualReviewRequired: record.manualReviewRequired,
+      evidenceLevel: evidence.evidenceLevel,
+      evidenceVerificationStatus: evidence.verificationStatus,
+      evidenceSourceUrl: evidence.sourceUrl,
+      manualReasons: record.manualReasons.join(" | ")
+    };
+    const headers = Object.keys(row);
+    return `${headers.join(",")}\n${headers.map((key) => csvEscape(row[key])).join(",")}\n`;
+  }
+
   function formatMoney(value, currency = "CNY") {
     if (value === null || value === undefined || !Number.isFinite(value)) return "pending";
     return `${currency} ${value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -546,6 +624,8 @@
     processCosts,
     packagingAndLogistics,
     calculateQuote,
+    buildInquiryRecord,
+    buildInquiryCsv,
     formatMoney
   };
 });

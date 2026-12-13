@@ -313,6 +313,24 @@
     assertEqual(extremeArc.ok, true, "extremely negative arc angle should normalize without hanging");
     assert(extremeArc.cuttingPerimeterM > 0, "normalized arc should contribute a positive perimeter");
 
+    const inquiryRecord = logic.buildInquiryRecord(petgQuote);
+    assertEqual(inquiryRecord.catalogEvidence.verificationStatus, "pending-internal-datasheet", "inquiry JSON should preserve PETG evidence status");
+    assert(inquiryRecord.manualReasons.length > 0, "inquiry JSON should retain manual review reasons");
+
+    const csvQuote = logic.calculateQuote(baseInput({ customerName: "Demo \"Quoted\", Co" }), config);
+    const inquiryCsv = logic.buildInquiryCsv(csvQuote);
+    assert(inquiryCsv.startsWith("quoteNumber,generatedAt,customer"), "inquiry CSV should start with stable business identifiers");
+    assert(inquiryCsv.includes("\"Demo \"\"Quoted\"\", Co\""), "inquiry CSV should escape commas and quotes");
+
+    const formulaCsv = logic.buildInquiryCsv(logic.calculateQuote(baseInput({ customerName: "=cmd|'/c calc'!A1" }), config));
+    assert(formulaCsv.includes("'=cmd|'/c calc'!A1"), "spreadsheet formula-like customer input should be neutralized");
+
+    const invalidBendDxfQuote = logic.calculateQuote(baseInput({ template: "uploaded-dxf", widthMm: "", lengthMm: "", bendCount: "0.5", dxfAnalysis: parsedDxf }), config);
+    const invalidBendDxfRecord = logic.buildInquiryRecord(invalidBendDxfQuote);
+    assertEqual(invalidBendDxfQuote.metrics, null, "fractional DXF bend count must not produce metrics");
+    assertEqual(invalidBendDxfRecord.specification.holesPerPart, 4, "inquiry record should preserve parsed DXF hole count when metrics are unavailable");
+    assertEqual(invalidBendDxfRecord.specification.widthMm, 500, "inquiry record should preserve parsed DXF width when metrics are unavailable");
+
     return "CPQ prototype logic tests passed";
   };
 });
