@@ -1,0 +1,12 @@
+model,floor_area_m2,approx_shell_area_m2,kw_at_plus5C_to_20C,kw_at_0C_to_20C,kw_at_minus5C_to_20C,kw_at_minus15C_to_20C,btu_at_minus5C_to_20C,formula_basis
+Round 2.1 m,3.3,12.5,1.2,1.7,2.1,2.9,7000,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Round 2.5 m,4.9,15.8,1.6,2.1,2.6,3.7,8900,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Round 3.0 m,7.1,20.2,2.0,2.7,3.3,4.7,11400,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Round 3.5 m High,9.6,27.5,2.7,3.6,4.5,6.4,15500,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Round 4.0 m Low,12.6,29.0,2.9,3.8,4.8,6.7,16300,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Round 4.0 m High,12.6,33.5,3.3,4.4,5.5,7.7,18900,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Round 4.5 m,15.9,41.0,4.1,5.4,6.8,9.5,23100,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Round 5.0 m,19.6,50.5,5.0,6.7,8.3,11.7,28400,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Round 6.0 m,28.3,64.0,6.3,8.4,10.6,14.8,36000,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Oval 3.5x5.5 m,16.5,43.0,4.3,5.7,7.1,9.9,24200,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
+Extended Oval 3.5x7.5 m,23.5,58.0,5.7,7.7,9.6,13.4,32700,"Shell_m2 * dT * 5.5 W/m2C * 1.20 margin"
