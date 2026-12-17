@@ -114,3 +114,12 @@ This knowledge base is maintained by [SinoPlastix](https://sinoplastix.com), the
 ---
 
 *Last updated: December 2026*
+
+## 🌐 Architectural Frameless Polycarbonate Domes (Domevora Division Datasets)
+
+Open engineering datasets and structural comparisons for full-height thermoformed solid polycarbonate domes (`4–12` vertical arch slices + `1` monolithic crown locked between dual `6063` aluminium rings, manufactured in Suzhou by **Suzhou Sinoplastix Technology Co., Ltd.**):
+
+- **Technical Whitepaper:** [Full-Arch Thermoformed Shells vs 100+ Tile Honeycomb Domes (Wind & Driving-Rain Mechanics)](docs/applications/domevora-polycarbonate-dome-wind-rain-engineering.md)
+- **CSV Datasets:** [`domevora_11_models_bom_specs.csv`](data/applications/domevora_11_models_bom_specs.csv) · [`domevora_full_arch_vs_honeycomb_wind_rain_matrix.csv`](data/applications/domevora_full_arch_vs_honeycomb_wind_rain_matrix.csv) · [`domevora_winter_heat_loss_sizing.csv`](data/applications/domevora_winter_heat_loss_sizing.csv)
+- **Live Engineering References:** [Domevora 11-Model Catalogue](https://domevora.com/domes/) · [Wind & Rain vs Honeycomb Domes](https://domevora.com/polycarbonate-dome-wind-rain-resistance/) · [Specs & Export Crating](https://domevora.com/polycarbonate-dome-specifications-packing-guide/) · [Winter Heater kW/BTU Sizer](https://domevora.com/winter-dome-heating/) · [Wholesale & OEM Supply](https://domevora.com/wholesale-polycarbonate-domes/)
+
