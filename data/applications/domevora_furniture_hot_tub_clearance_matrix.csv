@@ -1,11 +1,11 @@
-layout_type,occupied_zone_width_mm,occupied_zone_length_mm,minimum_recommended_model,floor_area_m2,perimeter_walkway_clearance_mm,shell_parts_count,shell_mass_kg,published_exw_usd
-2-4 Seat Bistro Table (900mm + chairs),1950,1950,Round 2.5 m,4.9,275,6,115,1300
+layout_type,occupied_zone_width_mm,occupied_zone_length_mm,minimum_recommended_model,floor_area_m2,perimeter_walkway_clearance_mm,shell_parts_count,gross_weight_kg,published_exw_usd
+2-4 Seat Bistro Table (900mm + chairs),1950,1950,Round 2.5 m,4.9,275,6,130,1300
 4-6 Seat Round Dining (1200mm + chairs),2350,2350,Round 3.5 m High,9.6,575,8,180,1692
-8-10 Seat Round Dining (1500mm + chairs),2750,2750,Round 4.0 m High,12.6,625,9,235,1651
+8-10 Seat Round Dining (1500mm + chairs),2750,2750,Round 4.0 m High,12.6,625,9,240,1651
 12-Seat Banquet Table (1800mm + chairs),3200,3200,Round 4.5 m,15.9,650,10,260,1960
 16-20 Seat Banquet / Event Layout,4200,4200,Round 6.0 m,28.3,900,13,370,2682
 7x7 ft Hot Tub (2100x2100mm + cover lifter),2150,2450,Round 3.5 m High,9.6,525,8,180,1692
-8x8 ft Swim-Spa Tub (2400x2400mm + cover lifter),2400,2750,Round 4.0 m High,12.6,625,9,235,1651
-Glamping King Bed (2000x1800mm + twin nightstands),2600,2200,Round 4.0 m High,12.6,700,9,235,1651
-Long Rectangular Banquet Table (10-14 seats),1800,3800,Oval 3.5 x 5.5 m,16.5,850,12,310,3920
-Two-Zone Luxury Glamping Suite (Bed + Lounge),2400,5600,Extended Oval 3.5 x 7.5 m,23.5,550,15,395,4745
+8x8 ft Swim-Spa Tub (2400x2400mm + cover lifter),2400,2750,Round 4.0 m High,12.6,625,9,240,1651
+Glamping King Bed (2000x1800mm + twin nightstands),2600,2200,Round 4.0 m High,12.6,700,9,240,1651
+Long Rectangular Banquet Table (10-14 seats),1800,3800,Oval 3.5 x 5.5 m,16.5,850,12,240,3920
+Two-Zone Luxury Glamping Suite (Bed + Lounge),2400,5600,Extended Oval 3.5 x 7.5 m,23.5,550,15,560,4745
