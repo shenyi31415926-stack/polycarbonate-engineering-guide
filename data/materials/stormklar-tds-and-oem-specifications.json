@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-29",
+  "manufacturer": {
+    "legal_name_en": "Suzhou Sinoplastix Technology Co., Ltd.",
+    "legal_name_zh": "苏州赛达斯科技有限公司",
+    "unified_social_credit_code": "91320507MAKQDLUW8R",
+    "polycarbonate_division": "Stormklar",
+    "polycarbonate_url": "https://stormklar.com/",
+    "parent_group_url": "https://sinoplastix.com/",
+    "cast_acrylic_sister_division_url": "https://acrylicfabworks.com/",
+    "registered_address_en": "No.600 Xiangrong Road, High-Speed Rail New Town, Xiangcheng District, Suzhou, Jiangsu, China",
+    "quality_management_system": "ISO 9001",
+    "contact_email": "sales@sinoplastix.com"
+  },
+  "interactive_calculators_hub": "https://stormklar.com/tools/",
+  "technical_datasheets_pdf": [
+    {
+      "doc_id": "SK-TDS-01",
+      "title": "Optical & Dual-Side Co-Extruded UV Solid Polycarbonate Sheet (0.8 - 20 mm)",
+      "pdf_url": "https://stormklar.com/datasheets/stormklar-solid-uv-polycarbonate-tds.pdf",
+      "spec_page": "https://stormklar.com/polycarbonate-sheet/solid/"
+    },
+    {
+      "doc_id": "SK-TDS-02",
+      "title": "Dual-Side Silicone Hard-Coated & Formable Abrasion-Resistant PC (1.5 - 19 mm)",
+      "pdf_url": "https://stormklar.com/datasheets/stormklar-hard-coated-abrasion-resistant-pc-tds.pdf",
+      "spec_page": "https://stormklar.com/polycarbonate-sheet/hard-coated/"
+    },
+    {
+      "doc_id": "SK-TDS-03",
+      "title": "Permanent Static-Dissipative ESD & Amber UV-Blocking Cleanroom PC (2 - 19 mm)",
+      "pdf_url": "https://stormklar.com/datasheets/stormklar-permanent-esd-cleanroom-pc-tds.pdf",
+      "spec_page": "https://stormklar.com/polycarbonate-sheet/esd-anti-static/"
+    },
+    {
+      "doc_id": "SK-TDS-04",
+      "title": "Halogen-Free UL 94 V-0 Flame-Retardant Dielectric PC Film & Sheet (0.125 - 12 mm)",
+      "pdf_url": "https://stormklar.com/datasheets/stormklar-ul94-v0-flame-retardant-bess-pc-tds.pdf",
+      "spec_page": "https://stormklar.com/applications/electrical-energy-storage/"
+    },
+    {
+      "doc_id": "SK-TDS-05",
+      "title": "5-Axis CNC Polycarbonate Machining, Annealing & Vapor Polishing DFM Guide",
+      "pdf_url": "https://stormklar.com/datasheets/stormklar-5axis-cnc-vapor-polishing-dfm-guide.pdf",
+      "spec_page": "https://stormklar.com/fabrication/5-axis-precision-polycarbonate-machining/"
+    },
+    {
+      "doc_id": "SK-TDS-06",
+      "title": "20GP & 40HQ Polycarbonate Sheet Container Loading, Weight & DDP Export Guide",
+      "pdf_url": "https://stormklar.com/datasheets/stormklar-20gp-40hq-container-loading-spec.pdf",
+      "spec_page": "https://stormklar.com/distributors-oem/"
+    }
+  ],
+  "specialty_oem_and_sheet_specifications": [
+    "https://stormklar.com/applications/polycarbonate-fluidic-manifolds-oem/",
+    "https://stormklar.com/applications/rov-optical-domes-subsea-polycarbonate-housings/",
+    "https://stormklar.com/applications/glovebox-rabs-isolator-polycarbonate-windows/",
+    "https://stormklar.com/applications/cnc-machine-tool-safety-windows/",
+    "https://stormklar.com/applications/ev-charger-kiosk-ik10-polycarbonate-windows/",
+    "https://stormklar.com/applications/retractable-pool-enclosure-polycarbonate-panels/",
+    "https://stormklar.com/polycarbonate-sheet/amber-uv-blocking-esd/",
+    "https://stormklar.com/polycarbonate-sheet/formable-hard-coated/",
+    "https://stormklar.com/applications/laser-safety-welding-filter-polycarbonate-windows/",
+    "https://stormklar.com/applications/industrial-polycarbonate-sight-glasses-flow-bodies/",
+    "https://stormklar.com/applications/forklift-overhead-guard-polycarbonate-roof-glazing/",
+    "https://stormklar.com/applications/semiconductor-test-fixtures-esd-carrier-trays/",
+    "https://stormklar.com/applications/marine-boat-windshields-hatches-polycarbonate-oem/"
+  ],
+  "dach_german_specifications": [
+    "https://stormklar.com/de/",
+    "https://stormklar.com/de/cnc-werkzeugmaschinen-sichtscheiben-polycarbonat/",
+    "https://stormklar.com/de/esd-polycarbonat-reinraum-halbleiter-schutzhauben/",
+    "https://stormklar.com/de/polycarbonat-5-achs-cnc-dampfpolieren-fluidik/",
+    "https://stormklar.com/de/ul94-v0-polycarbonat-stromschienen-batteriespeicher-oem/",
+    "https://stormklar.com/de/polycarbonat-platten-grosshandel-container-import/"
+  ]
+}

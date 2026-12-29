@@ -78,6 +78,25 @@ SinoPlastix is developing a software and structured-data layer for polymer sheet
 - [SinoPlastix public product-catalog reference data](data/materials/sinoplastix-product-catalog.json)
 - [Product-catalog data model and integration boundary](docs/digital-platform/materials-data-platform/sinoplastix-catalog-data-model.md)
 - [Product-catalog validation utility](tools/validate_sinoplastix_catalog.py)
+- [Stormklar PDF Technical Datasheets & Specialty OEM Specifications Index (JSON)](data/materials/stormklar-tds-and-oem-specifications.json)
+
+### 📄 Official PDF Technical Datasheets & Online Engineering Calculators (`stormklar.com`)
+
+- **Interactive Calculators Hub** ([stormklar.com/tools/](https://stormklar.com/tools/)): Live 20GP/40HQ container payload calculator, PC vs. Cast Acrylic (PMMA) engineering selector, and cold-bend radius / safety window thickness estimator.
+- **Official Vector PDF Technical Datasheets (`SK-TDS-01` – `SK-TDS-06`)**:
+  - [`SK-TDS-01` Optical & UV Solid Polycarbonate (0.8–20 mm)](https://stormklar.com/datasheets/stormklar-solid-uv-polycarbonate-tds.pdf)
+  - [`SK-TDS-02` Dual-Side Silicone Hard-Coated & Formable PC (1.5–19 mm)](https://stormklar.com/datasheets/stormklar-hard-coated-abrasion-resistant-pc-tds.pdf)
+  - [`SK-TDS-03` Permanent ESD & Amber `<500 nm` Lithography Cleanroom PC](https://stormklar.com/datasheets/stormklar-permanent-esd-cleanroom-pc-tds.pdf)
+  - [`SK-TDS-04` Halogen-Free UL 94 V-0 Dielectric PC (0.125–12 mm)](https://stormklar.com/datasheets/stormklar-ul94-v0-flame-retardant-bess-pc-tds.pdf)
+  - [`SK-TDS-05` 5-Axis CNC, Annealing & Masked Vapor Polishing DFM Guide](https://stormklar.com/datasheets/stormklar-5axis-cnc-vapor-polishing-dfm-guide.pdf)
+  - [`SK-TDS-06` 20GP & 40HQ Mixed Solid + 11.8 m Multiwall Container Loading Guide](https://stormklar.com/datasheets/stormklar-20gp-40hq-container-loading-spec.pdf)
+- **Specialty OEM & Industrial Glazing References**:
+  - [5-Axis CNC & Vapor-Polished Clear Polycarbonate Fluidic Manifolds](https://stormklar.com/applications/polycarbonate-fluidic-manifolds-oem/) | [Machined Sight Glasses & Flowmeter Bodies](https://stormklar.com/applications/industrial-polycarbonate-sight-glasses-flow-bodies/)
+  - [ROV Optical Dome Ports & Subsea Polycarbonate Chambers](https://stormklar.com/applications/rov-optical-domes-subsea-polycarbonate-housings/) | [Marine Flybridge Windshields & Boat Hatches OEM](https://stormklar.com/applications/marine-boat-windshields-hatches-polycarbonate-oem/)
+  - [Glovebox, RABS & Isolator Windows with CNC Glove Ports](https://stormklar.com/applications/glovebox-rabs-isolator-polycarbonate-windows/) | [Amber `<500 nm` UV-Blocking ESD Sheet](https://stormklar.com/polycarbonate-sheet/amber-uv-blocking-esd/) | [Bulk-Conductive & ESD Carrier Trays / PCB Test Fixtures](https://stormklar.com/applications/semiconductor-test-fixtures-esd-carrier-trays/)
+  - [CNC Machine Tool Safety Windows (ISO 23125 / 16090-1)](https://stormklar.com/applications/cnc-machine-tool-safety-windows/) | [Welding Cell & Laser Filter Windows](https://stormklar.com/applications/laser-safety-welding-filter-polycarbonate-windows/) | [Formable Hard-Coated PC Sheet](https://stormklar.com/polycarbonate-sheet/formable-hard-coated/)
+  - [IK10 EV Charger & Outdoor Kiosk Dead-Front Lenses](https://stormklar.com/applications/ev-charger-kiosk-ik10-polycarbonate-windows/) | [Forklift Overhead Guard Roof Panels](https://stormklar.com/applications/forklift-overhead-guard-polycarbonate-roof-glazing/) | [Retractable Pool Enclosure 40HQ Panels](https://stormklar.com/applications/retractable-pool-enclosure-polycarbonate-panels/)
+- **DACH Deutschsprachige OEM-Spezifikationen** ([stormklar.com/de/](https://stormklar.com/de/)): [Werkzeugmaschinen-Sichtscheiben](https://stormklar.com/de/cnc-werkzeugmaschinen-sichtscheiben-polycarbonat/) | [ESD-Reinraum & Werkstückträger](https://stormklar.com/de/esd-polycarbonat-reinraum-halbleiter-schutzhauben/) | [5-Achs-Fluidik & Dampfpolieren](https://stormklar.com/de/polycarbonat-5-achs-cnc-dampfpolieren-fluidik/) | [UL 94 V-0 BESS & Stromschienen](https://stormklar.com/de/ul94-v0-polycarbonat-stromschienen-batteriespeicher-oem/) | [20GP/40HQ Platten-Großhandel](https://stormklar.com/de/polycarbonat-platten-grosshandel-container-import/)
 
 The geometric dataset is a baseline for solid polycarbonate sheets. The separate SinoPlastix catalog dataset records only facts explicitly published on `sinoplastix.com`, with source provenance and unresolved data gaps. Values must be validated against manufacturer datasheets before production use.
 
